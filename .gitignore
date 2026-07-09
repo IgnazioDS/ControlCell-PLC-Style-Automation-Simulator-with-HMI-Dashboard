@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Runtime artifacts
+logs/
+*.jsonl
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local Claude Code tooling (launch.json holds machine-specific paths)
+.claude/
