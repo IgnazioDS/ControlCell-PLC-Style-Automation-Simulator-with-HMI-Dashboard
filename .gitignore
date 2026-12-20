@@ -23,3 +23,6 @@ logs/
 
 # Local Claude Code tooling (launch.json holds machine-specific paths)
 .claude/
+
+# Browser capture working files
+output/

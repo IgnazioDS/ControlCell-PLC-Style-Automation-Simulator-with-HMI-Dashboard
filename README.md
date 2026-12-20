@@ -7,6 +7,18 @@ and an ISA-18.2 alarm lifecycle. A web HMI shows a live mimic of the cell and
 gives the operator pushbuttons, fault injection, a live ladder-logic viewer,
 and an event log.
 
+## Demo
+
+![ControlCell live dashboard](docs/screenshots/dashboard.png)
+
+[Watch the recorded fault-and-recovery demo](docs/demo.mp4) (accelerated 2.5×):
+start the cell, open the safety guard, observe the latched alarm, close the guard,
+acknowledge the alarm, reset, and restart.
+[Step-by-step walkthrough](docs/DEMO.md).
+
+This is a software training simulator. It has not been validated as an industrial
+safety controller or connected to physical machinery.
+
 ## Architecture
 
 ```
@@ -32,8 +44,9 @@ and an event log.
 Backend (Python 3.12+):
 
 ```bash
+python3.12 -m venv "$HOME/.venvs/controlcell"
+source "$HOME/.venvs/controlcell/bin/activate"
 cd backend
-python3 -m venv .venv && source .venv/bin/activate   # path must not contain ":"
 pip install -r requirements.txt
 uvicorn app.main:app --port 8000
 ```
@@ -53,13 +66,10 @@ cd backend && pytest            # engine, ladder, safety, faults, API
 cd frontend && npm test         # event merge, ladder semantics, API client
 ```
 
-> **Path caveat:** if the repository sits under a directory whose name contains
-> a `:` (as this one does), `vitest` fails with `ERR_MODULE_NOT_FOUND` —
-> vite-node builds `file://` URLs that don't survive the colon, and `npm run`'s
-> `PATH` injection splits on it too. Workaround: copy `frontend/` (including a
-> real, non-symlinked `node_modules/`) to a colon-free path and run `npm test`
-> there. The dev server needs `server.fs.strict: false` (already set in
-> `vite.config.ts`) for the same reason; `tsc` and `vite build` are unaffected.
+> If a parent directory contains `:`, invoke the Node entry points directly:
+> `node node_modules/vitest/vitest.mjs run` for tests and
+> `node node_modules/vite/bin/vite.js` for development (from `frontend/`).
+> Set `VITE_API_PROXY=http://127.0.0.1:8002` if the backend uses another port.
 
 ## Things to try from the HMI
 
